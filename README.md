@@ -1,5 +1,7 @@
 # Logistics Networks Digital Twin
 
+![Jupyter Notebook](https://img.shields.io/badge/Jupyter%20Notebook-F37626?style=flat&logo=jupyter&logoColor=white)
+
 A comprehensive **Digital Twin** simulation for logistics delivery networks, featuring demand forecasting with Prophet and SARIMA models, capacity planning, and discrete-event simulation using SimPy.
 
 ## Overview
