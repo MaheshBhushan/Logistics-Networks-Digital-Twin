@@ -1,0 +1,13 @@
+# Tested with Python 3.12; CPU PyTorch installation is documented in README.md.
+numpy==2.5.4
+pandas==3.0.6
+simpy==4.1.2
+statsmodels==0.15.0
+prophet==1.5.0
+optuna==5.0.0
+chronos-forecasting==2.3.2
+torch==2.14.1
+transformers==5.20.1
+plotly==7.1.0
+scipy==1.18.1
+openpyxl==3.1.5
