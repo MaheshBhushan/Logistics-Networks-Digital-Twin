@@ -88,9 +88,12 @@ fleettwin/
 ├── Forecast.ipynb                 # Main analysis notebook
 ├── forecasting.py                 # Baselines, holdout errors and CPU timings
 ├── inventory.py                   # Shared SimPy inventory scenarios
+├── powerbi_export.py              # CSV tables for the PowerBI dashboard
+├── docs/powerbi/README.md         # Dashboard tables, measures and aggregation
 ├── requirements.txt               # Tested dependency versions
 ├── test_forecasting.py            # Isolation, alignment and inventory checks
 ├── test_baselines.py              # Real-model CPU integration check
+├── test_powerbi_export.py         # Period separation and metric reaggregation
 └── supply_chain_deliveries.csv    # Dataset
 ```
 
@@ -141,13 +144,17 @@ The SimPy comparison replays observed holdout demand, demand increased by 20%, a
 
 The notebook displays both comparison tables and exports `model_comparison.csv` and `inventory_comparison.csv`. Saved notebook outputs are cleared so rerunning produces measurements for the current environment. No benchmark values are supplied in this repository change.
 
+### PowerBI evaluation dashboard
+
+`powerbi_export.export_powerbi(comparison, out_dir)` writes observed demand, holdout forecast errors, model metrics and service indicators as CSV tables for PowerBI. [docs/powerbi/README.md](docs/powerbi/README.md) documents the train/holdout separation, each table's grain, DAX measures and the aggregation behind every chart.
+
 ### Verification
 
 Download the checkpoint once before running the offline integration check:
 
 ```bash
 python -c 'from forecasting import load_chronos; load_chronos()'
-python -m unittest -v test_forecasting test_baselines
+python -m unittest -v test_forecasting test_baselines test_powerbi_export
 ```
 
 The integration check runs actual Prophet, SARIMA and pretrained Chronos inference on a 44-week slice of the supplied First Mile data with four held-out weeks and one SARIMA tuning trial. It limits PyTorch to one CPU thread. The remaining checks verify holdout isolation, future refitting, date alignment and inventory accounting. These scoped checks do not benchmark the complete dataset or run the full visualization notebook.
